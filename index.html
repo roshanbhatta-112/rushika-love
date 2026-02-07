@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Rushika ❤️</title>
+
+<style>
+body {
+  background: linear-gradient(#ffe6ee, #ffd6e8);
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 25px;
+  text-align: center;
+  width: 320px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+img {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+h1, h2 {
+  color: #ff4d6d;
+}
+
+button {
+  padding: 10px 22px;
+  margin: 10px;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+.no {
+  background: #ddd;
+  position: absolute;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  ❤️
+  <h1>Hey Rushika 🌸</h1>
+
+  <img id="slideshow" src="photo.jpg">
+
+  <p>
+    Cute, innocent, emotional,<br>
+    and funny in the most beautiful way 💕
+  </p>
+
+  <p><b>Wait just a little…</b></p>
+  <h2 id="count">10</h2>
+</div>
+
+<script>
+/* SLIDESHOW */
+const photos = ["photo.jpg", "photo2.jpg"];
+let i = 0;
+const img = document.getElementById("slideshow");
+
+setInterval(() => {
+  i = (i + 1) % photos.length;
+  img.src = photos[i];
+}, 3000);
+
+/* COUNTDOWN */
+let c = 10;
+const countEl = document.getElementById("count");
+
+const timer = setInterval(() => {
+  c--;
+  countEl.innerText = c;
+
+  if (c === 0) {
+    clearInterval(timer);
+    showQuestion();
+  }
+}, 1000);
+
+function showQuestion() {
+  document.getElementById("card").innerHTML = `
+    ❤️
+    <h2>Rushika Pokhrel,<br>will you be my Valentine? 💖</h2>
+    <button class="yes" onclick="showYes()">Yes</button>
+    <button class="no" id="noBtn">No</button>
+  `;
+
+  const noBtn = document.getElementById("noBtn");
+  noBtn.onmouseover = () => {
+    noBtn.style.left = Math.random() * 200 + "px";
+    noBtn.style.top = Math.random() * 200 + "px";
+  }; 
+}
+function showYes() {
+  document.getElementById("card").innerHTML = `
+    💖💖💖
+    <h1>She said YES 😭💕</h1>
+
+    <p>
+      Rushika…<br><br>
+
+      You are adorable without trying 🥹<br>
+      Your innocence is rare 🌸<br>
+      Your emotions make you beautiful ❤️<br>
+      Your smile fixes my worst days 😊<br><br>
+
+      You feel like comfort.<br>
+      Like peace.<br>
+      Like home 🫶<br><br>
+
+      I don’t just like you —<br>
+      I want to make you mine and spend rest of life with you my love 💞
+    </p>
+
+    <h2>Thank you for being mine 💕</h2>
+    <p>— Yours Roshan 😘</p>
+  `;
+}
+</script>
+
+</body>
+<audio id="bgm" loop>
+  <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.body.addEventListener("click", () => {
+  document.getElementById("bgm").play();
+});
+</script>
+</body>
+</html>
